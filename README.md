@@ -1,8 +1,8 @@
 # WorldWise 🌍
 
-A small React application built with Vite that lets users browse and explore city data on an interactive map.
+A small React application built with Vite that lets users log cities they have visited on an interactive map.
 
-The project uses modern React (v19), React Router for navigation, and Leaflet for map rendering. A simple JSON server provides the backend data during development.
+The project uses React 19, React Router, and Leaflet. During local development a JSON server provides the city API. In production (Netlify) cities are stored in the browser via `localStorage`.
 
 ---
 
@@ -10,7 +10,7 @@ The project uses modern React (v19), React Router for navigation, and Leaflet fo
 
 - Browse countries and their cities
 - View city details with map location
-- Search and pagination
+- Add and delete cities
 - Protected routes with fake authentication
 - Responsive layout with sidebar and navigation
 
@@ -29,24 +29,23 @@ The project uses modern React (v19), React Router for navigation, and Leaflet fo
 
    ```bash
    npm install
-   # or yarn
    ```
 
-3. **Run the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-   Open http://localhost:5173 in your browser.
-
-4. **Start the fake API server**
+3. **Start the fake API server** (development only)
 
    ```bash
    npm run server
    ```
 
    This serves `data/cities.json` on http://localhost:8000.
+
+4. **Run the development server**
+
+   ```bash
+   npm run dev
+   ```
+
+   Open http://localhost:5173 in your browser.
 
 5. **Run linter**
 
@@ -60,10 +59,33 @@ The project uses modern React (v19), React Router for navigation, and Leaflet fo
    npm run build
    ```
 
+   The production build does **not** call `localhost:8000`. Cities are read from and written to `localStorage` (`worldwise.cities`).
+
 7. **Preview build**
+
    ```bash
    npm run preview
    ```
+
+---
+
+## 🚀 Deploy on Netlify
+
+The repo includes `netlify.toml` (`npm run build`, publish `dist`, Node 22, SPA fallback).
+
+1. Push this repository to GitHub.
+2. In [Netlify](https://app.netlify.com) choose **Import from Git** and select the repo.
+3. Leave the build settings from `netlify.toml` as-is.
+4. Deploy.
+
+After deploy, confirm:
+
+- Refreshing `/app/cities` does not 404 (SPA redirect works).
+- Login works with the fake user: `dzmitry@example.com` / `qwerty`.
+- Adding a city, refreshing the page, and deleting a city persist in that browser.
+- Network tab has no requests to `localhost:8000`.
+
+Production data lives in the visitor's browser. Clearing site data removes saved cities.
 
 ---
 
@@ -73,7 +95,8 @@ The project uses modern React (v19), React Router for navigation, and Leaflet fo
 - [Vite](https://vitejs.dev)
 - [React Router](https://reactrouter.com)
 - [Leaflet](https://leafletjs.com) / [React-Leaflet](https://react-leaflet.js.org)
-- [json-server](https://github.com/typicode/json-server) for mock API
+- [json-server](https://github.com/typicode/json-server) for the local mock API
+- [Netlify](https://www.netlify.com) for static hosting
 - ESLint for code quality
 
 ---
@@ -81,7 +104,3 @@ The project uses modern React (v19), React Router for navigation, and Leaflet fo
 ## 📝 License
 
 This project is licensed under the [MIT License](LICENSE).
-
----
-
-_For details on design decisions or roadmap, see the repository wiki or open an issue._

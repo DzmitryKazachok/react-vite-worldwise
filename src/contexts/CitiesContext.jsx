@@ -5,8 +5,12 @@ import {
   useReducer,
   useCallback,
 } from "react";
-
-const API_URL = "http://localhost:8000";
+import {
+  getCities,
+  getCity as fetchCity,
+  createCity as saveCity,
+  deleteCity as removeCity,
+} from "../services/citiesApi";
 
 const CitiesContext = createContext();
 
@@ -36,7 +40,9 @@ function reducer(state, action) {
       return {
         ...state,
         isLoading: false,
-        cities: state.cities.filter((city) => city.id !== action.payload),
+        cities: state.cities.filter(
+          (city) => String(city.id) !== String(action.payload),
+        ),
         currentCity: {},
       };
     case "rejected":
@@ -57,8 +63,7 @@ function CitiesProvider({ children }) {
       dispatch({ type: "loading" });
 
       try {
-        const response = await fetch(`${API_URL}/cities`);
-        const data = await response.json();
+        const data = await getCities();
         dispatch({ type: "cities/loaded", payload: data });
       } catch {
         dispatch({
@@ -72,13 +77,12 @@ function CitiesProvider({ children }) {
 
   const getCity = useCallback(
     async function getCity(id) {
-      if (String(currentCity.id) === id) return;
+      if (String(currentCity.id) === String(id)) return;
 
       dispatch({ type: "loading" });
 
       try {
-        const response = await fetch(`${API_URL}/cities/${id}`);
-        const data = await response.json();
+        const data = await fetchCity(id);
         dispatch({ type: "city/loaded", payload: data });
       } catch {
         dispatch({
@@ -94,13 +98,7 @@ function CitiesProvider({ children }) {
     dispatch({ type: "loading" });
 
     try {
-      const response = await fetch(`${API_URL}/cities/`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newCity),
-      });
-      const data = await response.json();
-
+      const data = await saveCity(newCity);
       dispatch({ type: "city/created", payload: data });
     } catch {
       dispatch({
@@ -114,10 +112,7 @@ function CitiesProvider({ children }) {
     dispatch({ type: "loading" });
 
     try {
-      await fetch(`${API_URL}/cities/${id}`, {
-        method: "DELETE",
-      });
-
+      await removeCity(id);
       dispatch({ type: "city/deleted", payload: id });
     } catch {
       dispatch({
