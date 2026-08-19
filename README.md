@@ -1,4 +1,4 @@
-# WorldWise 🌍
+# Pin The World 🌍📌
 
 A small React application built with Vite that lets users log cities they have visited on an interactive map.
 
@@ -21,8 +21,8 @@ The project uses React 19, React Router, and Leaflet. During local development a
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/<your-username>/react-vite-worldwise.git
-   cd react-vite-worldwise
+   git clone https://github.com/<your-username>/react-vite-pintheworld.git
+   cd react-vite-pintheworld
    ```
 
 2. **Install dependencies**
@@ -59,7 +59,7 @@ The project uses React 19, React Router, and Leaflet. During local development a
    npm run build
    ```
 
-   The production build does **not** call `localhost:8000`. Cities are read from and written to `localStorage` (`worldwise.cities`).
+   The production build does **not** call `localhost:8000`. Cities are read from and written to `localStorage` (`pintheworld.cities`).
 
 7. **Preview build**
 

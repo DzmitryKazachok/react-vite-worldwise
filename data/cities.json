@@ -1,3 +1,52 @@
 {
-  "cities": []
+  "cities": [
+    {
+      "id": "c24d",
+      "cityName": "Town of North Hempstead",
+      "country": "United States of America (the)",
+      "emoji": "🇺🇸",
+      "date": "2026-08-19T02:14:29.945Z",
+      "notes": "",
+      "position": {
+        "lat": "40.749734416733524",
+        "lng": "-73.59155590906906"
+      }
+    },
+    {
+      "id": "c429",
+      "cityName": "Brookhaven",
+      "country": "United States of America (the)",
+      "emoji": "🇺🇸",
+      "date": "2026-08-19T02:14:35.011Z",
+      "notes": "",
+      "position": {
+        "lat": "40.82827806475132",
+        "lng": "-73.04223452162653"
+      }
+    },
+    {
+      "id": "c317",
+      "cityName": "Shandaken",
+      "country": "United States of America (the)",
+      "emoji": "🇺🇸",
+      "date": "2026-08-19T02:14:42.740Z",
+      "notes": "",
+      "position": {
+        "lat": "42.0596912153417",
+        "lng": "-74.32512284285255"
+      }
+    },
+    {
+      "id": "bd2f",
+      "cityName": "North Algona Wilberforce",
+      "country": "Canada",
+      "emoji": "🇨🇦",
+      "date": "2026-08-19T02:14:48.097Z",
+      "notes": "",
+      "position": {
+        "lat": "45.59535770535431",
+        "lng": "-77.10500754639178"
+      }
+    }
+  ]
 }

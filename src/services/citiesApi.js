@@ -1,5 +1,5 @@
 const API_URL = "http://localhost:8000";
-const STORAGE_KEY = "worldwise.cities";
+const STORAGE_KEY = "pintheworld.cities";
 
 const useLocalStorage = import.meta.env.PROD;
 
